@@ -25,7 +25,8 @@ train, test = df.iloc[:train_size], df.iloc[train_size:]
 y_train, y_test = train['Yield'], test['Yield']
 
 # Train ETS Model
-ets_model = ETSModel(y_train, error="add", trend="add", seasonal="add", seasonal_periods=12)
+# .values: Year index repeats (many rows per year), which statsmodels cannot forecast from
+ets_model = ETSModel(y_train.values, error="add", trend="add", seasonal="add", seasonal_periods=12)
 ets_fit = ets_model.fit()
 
 # Predictions

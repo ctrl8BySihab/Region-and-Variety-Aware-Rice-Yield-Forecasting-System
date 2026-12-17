@@ -38,7 +38,8 @@ residuals_train = y_train - xgb_model.predict(X_train)
 residuals_test = y_test - xgb_pred
 
 # Train SARIMA model on residuals
-sarima_model = SARIMAX(residuals_train, order=(1,1,1), seasonal_order=(1,1,1,12))
+# .values: Year index repeats (many rows per year), which statsmodels cannot forecast from
+sarima_model = SARIMAX(residuals_train.values, order=(1,1,1), seasonal_order=(1,1,1,12))
 sarima_fit = sarima_model.fit()
 
 # Predict residuals for test set
