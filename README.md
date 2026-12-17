@@ -17,7 +17,7 @@ data/
 src/
   extraction/                    # PDF -> Excel extraction scripts
   models/                        # forecasting models
-results/                         # saved plots and metric screenshots for each model
+results/                         # plots and metrics.txt per model (regenerate with src/run_all.py)
 ```
 
 ## Setup
@@ -47,6 +47,12 @@ python src/models/ewma.py
 python src/models/prophet_model.py
 python src/models/hybrid_xgboost_sarima.py
 python src/models/hybrid_xgboost_lstm.py
+```
+
+To run every model without opening plot windows, and save each model's plots and `metrics.txt` to `results/<model>/`:
+
+```bash
+python src/run_all.py
 ```
 
 ## Re-extract data from source PDFs

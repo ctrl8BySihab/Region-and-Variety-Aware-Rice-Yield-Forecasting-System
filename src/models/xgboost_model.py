@@ -54,7 +54,7 @@ plt.legend()
 plt.show()
 
 # Feature Importance Plot
-plt.figure(figsize=(10, 5))
-xgb.plot_importance(xgb_model, max_num_features=10)  # Show top 10 important features
+fig, ax = plt.subplots(figsize=(10, 5))
+xgb.plot_importance(xgb_model, ax=ax, max_num_features=10)  # Show top 10 important features
 plt.title("Feature Importance in XGBoost Model")
 plt.show()
