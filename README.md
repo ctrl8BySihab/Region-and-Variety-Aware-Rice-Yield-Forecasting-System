@@ -22,7 +22,7 @@ results/                         # saved plots and metric screenshots for each m
 
 ## Setup
 
-Requires Python 3.10–3.12.
+Tested on Python 3.12.
 
 ```bash
 python -m venv .venv
