@@ -1,0 +1,12 @@
+pandas
+numpy
+openpyxl
+matplotlib
+seaborn
+scikit-learn
+statsmodels
+xgboost
+catboost
+prophet
+tensorflow
+pdfplumber
